@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>18-летие // Приглашение</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #540000;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .info {
+      padding: 40px 20px;
+      background-color: #300000;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+    .btn {
+      margin-top: 30px;
+      display: inline-block;
+      padding: 15px 30px;
+      font-size: 1em;
+      background-color: #ffffff;
+      color: #540000;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    #timer {
+      font-size: 2em;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="invite_image.jpeg" alt="Приглашение">
+
+  <div class="info">
+    <h1>🎉 МНЕ 18! 🎉</h1>
+    <p><strong>Ты приглашён(а) на моё День Рождение 🎂</strong></p>
+    <p>Будет громко, весело, свободно. <br> И без тебя — никак.</p>
+
+    <div id="timer">⏳ Загрузка таймера...</div>
+
+    <p><strong>📅 Когда:</strong> 8 августа, начало с 19:00–20:00</p>
+    <p><strong>📍 Где:</strong> Толкын 24</p>
+
+    <p><strong>🎽 Дресс-код:</strong> бордовый + серый</p>
+    <a href="https://chat.whatsapp.com/I3GUK64tpgTLOSJuOuu4FR?mode=ac_t" class="btn">🫶 Я приду!</a>
+  </div>
+
+  <script>
+    const countdown = () => {
+      const eventDate = new Date("2025-08-08T19:00:00");
+      const now = new Date();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").innerHTML = "🎉 Уже началось!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("timer").innerHTML =
+        `⏳ Осталось: ${days}д ${hours}ч ${minutes}м ${seconds}с`;
+    };
+
+    setInterval(countdown, 1000);
+    countdown();
+  </script>
+
+</body>
+</html>
